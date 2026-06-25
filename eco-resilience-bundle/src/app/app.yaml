@@ -1,0 +1,30 @@
+command:
+  - gunicorn
+  - app:app
+  - --bind
+  - 0.0.0.0:8000
+  - --workers
+  - "2"
+  - --timeout
+  - "300"
+env:
+  - name: DATABRICKS_WAREHOUSE_ID
+    value: REPLACE_WITH_NEW_WAREHOUSE_ID
+  - name: ECORESILIENCE_JOB_ID
+    value: "REPLACE_WITH_NEW_JOB_ID"
+  - name: ECORESILIENCE_AGENT_ENDPOINT
+    value: "eco_resilience_agent"
+  # ACE uses the same agent endpoint as the main agent for this deployment
+  - name: ECORESILIENCE_ACE_ENDPOINT
+    value: "eco_resilience_agent"
+
+  # Lakebase — update after Step 11 (Lakebase setup)
+  # Leave LAKEBASE_HOST blank to disable grant history until Lakebase is ready
+  - name: LAKEBASE_HOST
+    value: ""
+  - name: LAKEBASE_DB
+    value: "databricks_postgres"
+  - name: LAKEBASE_USER
+    value: ""
+  - name: LAKEBASE_INSTANCE_NAME
+    value: "grant-history-db"

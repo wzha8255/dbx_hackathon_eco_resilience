@@ -1,0 +1,39 @@
+bundle:
+  name: eco_resilience_dab
+  deployment:
+    lock:
+      enabled: true
+
+variables:
+  catalog:
+    description: "UC catalog for all resources"
+    default: "eco_resilience"
+  silver_schema:
+    description: "Schema for UC functions + registered agent model + grants volume"
+    default: "silver"
+  dlt_schema:
+    description: "Schema for SDP pipeline outputs"
+    default: "dlt"
+  notify_email:
+    description: "email notification when job/pipeline failure"
+    default: "zhangwen5217105@gmail.com"
+
+include:
+  - resources/eco_resilience_dlt.pipeline.yml
+  - resources/eco_resilience_dlt.job.yml
+  - resources/api_to_landing.job.yml
+  - resources/refresh_weather.job.yml
+  - resources/refresh_hazards.job.yml
+  - resources/uc_functions_setup.job.yml
+  - resources/eco_resilience_ai.app.yml
+  # agent_endpoint.serving.yml excluded from initial deploy —
+  # the model doesn't exist in UC yet. Re-add after deploy_agent.py runs.
+
+targets:
+  dev:
+    default: true
+    mode: development
+    workspace:
+      host: https://dbc-0bb48174-ff39.cloud.databricks.com/
+    run_as:
+      user_name: zhangwen5217105@gmail.com
